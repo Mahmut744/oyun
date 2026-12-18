@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tüpçü: Mahalle Efsanesi</title>
+<meta name="claude:search" content="Açık dünya 3D tüpçü simülatörü. Oyuncu kamyonetle yokuşlu bir sahil mahallesinde tüp taşır, sepete tüp koyar, regülatör takar, rakibiyle yarışır. Gün batımı, neonlu gece, yağmur ve radyo var. Klavye ve fareyle oynanan tarayıcı oyunu, teslimat ve sürüş simülasyonu.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--t:#12a8a0;--o:#ff6a13;--c:#fff3dc;--d:#10201f;--b:'Barlow Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#0c1a1c;color:var(--c);font:500 16px/1.35 Barlow,system-ui,sans-serif;user-select:none}
+canvas#g{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;text-shadow:0 1px 3px #000a}.hud.on{opacity:1}
+.p{background:#0f1f20d9;border-radius:6px;text-shadow:none}
+#tl{position:absolute;left:20px;top:18px;width:320px}
+#mis{padding:11px 14px;border-radius:6px 6px 0 0;background:var(--t);color:#03201e;text-shadow:none}#mis b{font:800 21px/1.1 var(--b);display:block}#mis span{font-size:14.5px;font-weight:600}
+#mis .bar{height:5px;background:#03201e40;margin-top:7px;border-radius:3px}#mis .bar i{display:block;height:100%;background:#03201e;border-radius:3px}
+#ord>div{padding:9px 14px;background:#0f1f20d9;border-top:1px solid #ffffff14;font-size:14px;position:relative}#ord>div:last-child{border-radius:0 0 6px 6px}
+#ord .a{background:#1c3130f2}#ord .a b::before{content:'► ';color:var(--o)}#ord b{font:700 18px/1.2 var(--b)}#ord em{float:right;font:700 18px var(--b);color:#ffd08a}#ord small{display:block;font-size:13.5px;color:#bcd0c8}
+#ord .tm{position:absolute;left:0;bottom:0;height:3px;background:var(--t)}#ord .tm.r{background:#ff4a3a}
+#tr{position:absolute;right:20px;top:18px;text-align:right}#mon{font:800 40px/1 var(--b)}#rep{font:600 17px var(--b);color:#ffd08a;margin-top:2px}#clk{font:700 20px var(--b)}
+#map{position:absolute;left:20px;bottom:20px;width:200px;height:200px;border-radius:50%;border:4px solid #0f1f20;background:#26393a}
+#br{position:absolute;right:20px;bottom:20px;text-align:right;font-family:var(--b)}#spd{font-weight:800;font-size:62px;line-height:.9}#spd small{font-size:20px;font-weight:600;margin-left:4px}
+#tubes{display:flex;gap:5px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap;max-width:236px;margin-left:auto}#tubes i{width:15px;height:25px;border-radius:6px 6px 3px 3px;background:#ffffff26;border:1px solid #ffffff30}#tubes i.f{background:var(--o);border-color:#ffc9a5}#tubes i.e{background:#9aa0a3}
+.mt{width:190px;height:8px;background:#0f1f20d9;border-radius:4px;margin:7px 0 0 auto;overflow:hidden}.mt i{display:block;height:100%;width:0}#nit i{background:#4fd8ff}#ilg i{background:var(--o)}.ml{font-size:15px;font-weight:600}
+#pr{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center}#pr div{padding:8px 15px;font-weight:600;background:#0f1f20e6;border-radius:6px;text-shadow:none}kbd{font:800 15px var(--b);background:var(--c);color:#14201f;border-radius:4px;padding:1px 8px;margin-right:6px;display:inline-block}
+#sub{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);max-width:min(760px,86vw);text-align:center;font-size:20px;font-weight:600;text-shadow:0 2px 5px #000,0 0 2px #000}#sub b{color:#ffb066}
+#toast{position:absolute;left:50%;top:15%;transform:translateX(-50%);text-align:center}#toast div{font:800 42px/1.05 var(--b);text-shadow:0 3px 12px #000b;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}#toast small{display:block;font:600 19px Barlow}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#call{position:absolute;right:20px;top:128px;width:310px;padding:14px 16px;transform:translateX(130%);transition:transform .3s;border-left:0}#call.on{transform:none}#call b{font:800 23px var(--b);display:block}#call p{margin:5px 0 9px;font-size:15.5px}#call .k{font-weight:600;font-size:15px}#call .k span{margin-right:14px}
+#dst{position:absolute;transform:translate(-50%,-100%);text-align:center;font:700 17px var(--b)}#dst i{display:block;width:15px;height:15px;background:var(--o);transform:rotate(45deg);margin:3px auto 0;border:2px solid #fff}
+.bub{position:absolute;transform:translate(-50%,-100%);background:var(--c);color:#1a1a14;text-shadow:none;font-weight:600;font-size:14.5px;padding:4px 10px;border-radius:10px;white-space:nowrap}
+#mg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;text-align:center;padding:16px 20px}#mg.on{display:block}#mg h3{font:800 28px var(--b)}#mg p{font-size:15.5px;margin:2px 0 8px}#mg canvas{display:block;margin:auto;border-radius:6px}
+#mg.low{top:auto;bottom:5%;transform:translateX(-50%)}
+.full{position:fixed;inset:0;display:none;overflow:auto}.full.on{display:flex}
+#ttl{flex-direction:column;justify-content:space-between;padding:clamp(22px,5vw,64px);background:linear-gradient(90deg,#07181ae6 0,#07181a8c 38%,#07181a00 66%)}
+h1{font:800 clamp(72px,13vw,178px)/.8 var(--b);color:var(--c)}h1 small{display:block;font-size:.31em;line-height:1.15;color:#ffb066;font-weight:700;margin-top:.42em}
+#ttl p{max-width:430px;font-size:18px;margin:18px 0 24px}button{font:700 22px var(--b);color:var(--c);background:#17302f;border:0;border-radius:6px;padding:11px 22px;min-height:46px;cursor:pointer}button:hover{background:#24514f}button:focus-visible{outline:3px solid #fff}button.m{background:var(--o);color:#230d00;font-size:29px;padding:13px 40px}button.m:hover{background:#ff8840}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:7px 20px;max-width:1000px;font-size:15px}
+.box{margin:auto;width:min(900px,94vw);background:#0f1f20f2;border-radius:10px;padding:26px 30px}.box h2{font:800 44px/1 var(--b);margin-bottom:6px}.box>p{margin-bottom:16px;color:#bcd0c8}
+.up{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:11px 0;border-top:1px solid #ffffff1c;align-items:center}.up b{font:700 22px var(--b)}.up span{color:#bcd0c8;font-size:15px;grid-column:1}.up button{grid-column:2;grid-row:1/3;min-width:130px}.up .lv{color:#ffb066;font:700 18px var(--b);margin-left:8px;grid-column:auto}
+.op{display:flex;align-items:center;gap:14px;padding:9px 0}.op label{width:150px}input[type=range]{flex:1;accent-color:var(--o)}.op button{font-size:18px;padding:6px 14px}.op button.s{background:var(--t);color:#03201e}
+#big{align-items:center;justify-content:center;background:#07181ad9}#big canvas{max-width:94vw;max-height:88vh;border-radius:8px}
+#ld{position:fixed;inset:0;display:grid;place-content:center;background:var(--o);color:#230d00;text-align:center;font:800 54px var(--b);transition:opacity .6s;z-index:9}#ld small{display:block;font:600 18px Barlow}
+#fade{position:fixed;inset:0;background:#04100f;opacity:0;pointer-events:none;transition:opacity .35s}
+@media(max-width:760px){#tl{width:230px}#map{width:130px;height:130px}#mon{font-size:28px}#spd{font-size:42px}}
+@media(prefers-reduced-motion:reduce){#toast div{animation:none}}
+</style></head><body>
+<canvas id="g"></canvas>
+<div class="hud" id="hud"><div id="dst"><span></span><i></i></div><div id="bubs"></div>
+<div id="tl"><div id="mis"></div><div id="ord"></div></div>
+<div id="tr"><div id="mon"></div><div id="rep"></div><div id="clk"></div></div>
+<div id="call" class="p"></div><canvas id="map" width="400" height="400"></canvas>
+<div id="br"><div id="drv"><div id="spd"></div><div class="ml">LPG nitro</div><div class="mt" id="nit"><i></i></div></div><div id="ilw"><div class="ml">Mahallenin ilgisi</div><div class="mt" id="ilg"><i></i></div></div><div id="tubes"></div></div>
+<div id="pr"></div><div id="sub"></div><div id="toast"></div>
+<div id="mg" class="p"><h3></h3><p></p><canvas width="460" height="300"></canvas></div></div>
+<div id="fade"></div>
+<div class="full" id="ttl"><div><h1>TÜPÇÜ<small>Mahalle Efsanesi</small></h1><p>Yokuşlu bir sahil mahallesi, kasası dolu bir kamyonet ve tüpü biten sabırsız komşular. Rakibin Fırtına Cafer gelmeden kapıda ol.</p><div class="row"><button class="m" id="go">Oyna</button><button id="nw">Sıfırdan başla</button></div></div>
+<div class="keys"><div><kbd>W A S D</kbd>Yürü, sür</div><div><kbd>Fare</kbd>Etrafa bak</div><div><kbd>E</kbd>Tüp al, zile bas, sev</div><div><kbd>F</kbd>Kamyonete bin, in</div><div><kbd>Shift</kbd>Koş, LPG nitro</div><div><kbd>Space</kbd>Zıpla, el freni</div><div><kbd>T</kbd>Hoparlörü aç</div><div><kbd>R</kbd>Radyo, elde tüp varsa roket</div><div><kbd>Y / N</kbd>Siparişi al, reddet</div><div><kbd>Tab</kbd>Hedef değiştir</div><div><kbd>M</kbd>Harita</div><div><kbd>Esc</kbd>Duraklat, ayarlar</div></div></div>
+<div class="full" id="pau"><div class="box"><h2>Çay molası</h2><p>Oyun durdu, ilerlemen kayıtlı.</p><div class="op"><label>Görüntü kalitesi</label><div class="row" id="ql"></div></div><div class="op"><label for="vo">Ses düzeyi</label><input type="range" id="vo" min="0" max="1" step=".05"></div><div class="op"><label for="ms">Fare hassasiyeti</label><input type="range" id="ms" min=".3" max="2.5" step=".1"></div><div class="op"><label>Müşteri sesi</label><button id="vc"></button></div><div class="row" style="margin-top:16px"><button class="m" id="res">Devam et</button><button id="rst">Kamyoneti depoya çek</button></div></div></div>
+<div class="full" id="shop"><div class="box"><h2>Kıvılcım Tüp Deposu</h2><p id="sm"></p><div id="ups"></div><div class="row" style="margin-top:18px"><button class="m" id="shx">Yola çık</button></div></div></div>
+<div class="full" id="big"><canvas width="1100" height="1060"></canvas></div>
+<div id="ld"><div>Tüpler yükleniyor<small id="lds">Mahalle kuruluyor…</small></div></div>
+<script type="module" src="main.js"></script></body></html>
